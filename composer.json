@@ -1,0 +1,62 @@
+{
+    "name": "bugstack/bugstack",
+    "description": "Reports your PHP application's errors to Bugstack, which finds the cause and opens a pull request with the fix.",
+    "type": "library",
+    "license": "Apache-2.0",
+    "keywords": [
+        "errors",
+        "error-monitoring",
+        "exceptions",
+        "bugstack",
+        "laravel",
+        "slim",
+        "psr-15"
+    ],
+    "homepage": "https://bugstack.ai",
+    "authors": [
+        {
+            "name": "Bugstack",
+            "homepage": "https://bugstack.ai"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^10.0",
+        "phpunit/phpunit": "^11.5",
+        "psr/http-server-middleware": "^1.0",
+        "slim/psr7": "^1.7",
+        "slim/slim": "^4.14"
+    },
+    "suggest": {
+        "ext-curl": "Sends errors with curl; without it the SDK uses PHP's HTTP stream wrapper.",
+        "psr/http-server-middleware": "For Bugstack\\Psr15\\BugstackMiddleware (Slim, Mezzio and other PSR-15 apps)."
+    },
+    "autoload": {
+        "psr-4": {
+            "Bugstack\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Bugstack\\Tests\\": "tests/"
+        }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Bugstack\\Laravel\\BugstackServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "policy": {
+            "cooldown": {
+                "period": "14 days",
+                "block": true
+            }
+        }
+    }
+}
